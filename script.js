@@ -26,15 +26,6 @@ let totalItemsCollected = 0;
 let comboCount = 0;
 let lastScoreTime = 0;
 
-// ─── Canvas ───
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    initBgParticles();
-}
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-
 // ─── Neon Color Palette ───
 const NEON = {
     cyan: '#00f0ff',
@@ -64,6 +55,15 @@ function initBgParticles() {
         });
     }
 }
+
+// ─── Canvas ───
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    initBgParticles();
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
 
 function drawBgParticles() {
     for (const p of bgParticles) {
