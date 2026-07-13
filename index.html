@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Flappy Bird Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-layer">
+            <div id="start-screen">
+                <h1>Flappy Bird Clone</h1>
+                <p>화면을 터치하거나 스페이스바/마우스를 눌러 점프하세요!</p>
+                <button id="start-btn">게임 시작</button>
+            </div>
+            <div id="game-over-screen" class="hidden">
+                <h1>Game Over</h1>
+                <p>점수: <span id="final-score">0</span></p>
+                <button id="restart-btn">다시 하기</button>
+            </div>
+            <div id="score-display">0</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
