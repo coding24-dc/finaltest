@@ -6,11 +6,15 @@ const startBtn = document.getElementById('start-btn');
 const restartBtn = document.getElementById('restart-btn');
 const scoreDisplay = document.getElementById('score-display');
 const finalScoreDisplay = document.getElementById('final-score');
+const timeDisplay = document.getElementById('time-display');
+const finalTimeDisplay = document.getElementById('final-time');
 
 let animationId;
 let frames = 0;
 let score = 0;
 let gameStatus = 'start'; // 'start', 'playing', 'gameover'
+let startTime = 0;
+let elapsedTime = 0;
 
 // 화면 크기에 맞게 캔버스 크기 조정
 function resizeCanvas() {
@@ -211,6 +215,11 @@ function draw() {
     bird.draw();
 }
 
+function updateTimer() {
+    elapsedTime = (Date.now() - startTime) / 1000;
+    timeDisplay.innerText = elapsedTime.toFixed(2) + '초';
+}
+
 function update() {
     bird.update();
     pipes.update();
@@ -220,6 +229,7 @@ function loop() {
     if (gameStatus === 'playing') {
         update();
         draw();
+        updateTimer();
         frames++;
         animationId = requestAnimationFrame(loop);
     }
@@ -231,9 +241,13 @@ function startGame() {
     pipes.reset();
     score = 0;
     frames = 0;
+    startTime = Date.now();
+    elapsedTime = 0;
     
     scoreDisplay.innerText = score;
     scoreDisplay.style.display = 'block';
+    timeDisplay.style.display = 'block';
+    timeDisplay.innerText = '0.00초';
     startScreen.classList.add('hidden');
     gameOverScreen.classList.add('hidden');
     
@@ -245,8 +259,10 @@ function gameOver() {
     gameStatus = 'gameover';
     cancelAnimationFrame(animationId);
     finalScoreDisplay.innerText = score;
+    finalTimeDisplay.innerText = elapsedTime.toFixed(2) + '초';
     gameOverScreen.classList.remove('hidden');
     scoreDisplay.style.display = 'none';
+    timeDisplay.style.display = 'none';
     
     // 플래시 효과
     ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
@@ -286,3 +302,4 @@ restartBtn.addEventListener('click', startGame);
 // 초기 화면 그리기
 draw();
 scoreDisplay.style.display = 'none';
+timeDisplay.style.display = 'none';
