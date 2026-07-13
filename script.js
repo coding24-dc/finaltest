@@ -227,9 +227,9 @@ function update() {
 
 function loop() {
     if (gameStatus === 'playing') {
+        updateTimer(); // update보다 먼저 실행해야 gameOver 시 정확한 시간 반영
         update();
         draw();
-        updateTimer();
         frames++;
         animationId = requestAnimationFrame(loop);
     }
